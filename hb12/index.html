@@ -1,32 +1,117 @@
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial‑scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>子夜影像｜零点突袭双人企划</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-body{width:100vw;height:100vh;overflow:hidden;background:#0a0a14;color:#fff;}
-.wrap{position:relative;width:100%;height:100%;}
-.card{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);transition:all 0.6s ease;}
-.card.hide{opacity:0;pointer-events:none;}
-.btn{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);}
+
+body{
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  background:#faf3e7;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  color:#6b4a3a;
+}
+
+.wrap{
+  position:relative;
+  width:100%;
+  height:100%;
+}
+
+/* 可爱小装饰 */
+.deco{
+  position:absolute;
+  font-size:22px;
+  opacity:.75;
+  animation:floaty 4s ease-in-out infinite;
+  user-select:none;
+}
+
+@keyframes floaty{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+
+/* 祝福卡片 */
+.card{
+  position:absolute;
+  top:46%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:#fffaf2;
+  padding:32px 26px;
+  border-radius:24px;
+  box-shadow:0 10px 28px rgba(160,110,90,.18);
+  text-align:center;
+  line-height:2;
+  transition:all .6s ease;
+  width:86%;
+  max-width:360px;
+  border:2px solid #ffffff;
+}
+
+.card p{
+  font-size:16px;
+  letter-spacing:.5px;
+}
+
+.card.hide{
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,-45%);
+}
+
+/* 按钮区域 */
+.btn{
+  position:absolute;
+  bottom:70px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  width:80%;
+  max-width:320px;
+}
+
+button{
+  border:none;
+  padding:12px 16px;
+  border-radius:999px;
+  background:#ffffff;
+  color:#c94c4c;
+  font-size:14px;
+  box-shadow:0 4px 12px rgba(160,110,90,.15);
+  cursor:pointer;
+}
+
+button:active{
+  transform:scale(.97);
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <!-- 祝福签卡片 -->
+  <div class="deco" style="top:15%;left:12%;">🤍</div>
+  <div class="deco" style="top:22%;right:14%;animation-delay:1s;">❤️</div>
+  <div class="deco" style="bottom:28%;left:18%;animation-delay:2s;">✨</div>
+  <div class="deco" style="bottom:35%;right:10%;animation-delay:.5s;">🤍</div>
+
   <div class="card" id="card">
     <p>卫理 「你许的愿，别忘了算上自己。」</p>
     <p>蓝渊 「那我们也许一个。愿你如愿。」</p>
   </div>
-  <!-- 按钮：收起卡片、重播、音效 -->
+
   <div class="btn">
     <button id="closeBtn">轻触卡片收起壁纸</button>
     <button id="replayBtn">再看一次 ↻♥</button>
     <button id="audioBtn">音效开</button>
   </div>
+
   <audio id="bgAudio" loop src="audio/bg.mp3">
 </div>
 
@@ -37,22 +122,26 @@ const replayBtn = document.getElementById('replayBtn');
 const audioBtn = document.getElementById('audioBtn');
 const bgAudio = document.getElementById('bgAudio');
 
-// 收起卡片
 closeBtn.onclick = ()=> card.classList.add('hide');
-// 重播，重置动画
+
 replayBtn.onclick = ()=>{
   card.classList.remove('hide');
   card.style.animation = 'none';
   card.offsetHeight;
   card.style.animation = '';
 };
-// 音效开关
+
 let audioOn = true;
 audioBtn.onclick = ()=>{
-  if(audioOn){ bgAudio.pause();audioBtn.innerText="音效关"; }
-  else{ bgAudio.play();audioBtn.innerText="音效开"; }
-  audioOn=!audioOn;
+  if(audioOn){
+    bgAudio.pause();
+    audioBtn.innerText = "音效关";
+  }else{
+    bgAudio.play();
+    audioBtn.innerText = "音效开";
+  }
+  audioOn = !audioOn;
 };
 </script>
 </body>
-</html>这个要放在哪里
+</html>
