@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>可爱小抽奖</title>
+<title>可爱抽奖卡片</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 
@@ -15,7 +15,7 @@ body{
   display:flex;
   justify-content:center;
   align-items:center;
-  padding:20px;
+  padding:24px;
 }
 
 .deco{
@@ -31,70 +31,88 @@ body{
   50%{transform:translateY(-12px);}
 }
 
-.box{
+.card{
   width:100%;
-  max-width:380px;
-  background:#fffaf2;
-  border:2px solid #ffffff;
+  max-width:360px;
+  height:440px;
+  perspective:1200px;
+}
+
+.inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  transition:transform .8s ease;
+  transform-style:preserve-3d;
+}
+
+.card.open .inner{
+  transform:rotateY(180deg);
+}
+
+.front,
+.back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
   border-radius:28px;
-  padding:30px 24px;
-  box-shadow:0 12px 30px rgba(160,110,90,.18);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:28px;
   text-align:center;
 }
 
+.front{
+  background:#fffaf2;
+  border:2px solid #ffffff;
+  box-shadow:0 12px 30px rgba(160,110,90,.18);
+}
+
+.back{
+  background:#fff3f0;
+  border:2px solid #ffffff;
+  box-shadow:0 12px 30px rgba(201,76,76,.18);
+  transform:rotateY(180deg);
+}
+
 h1{
-  font-size:22px;
   color:#c94c4c;
-  margin-bottom:8px;
+  font-size:22px;
+  margin-bottom:10px;
 }
 
 .tip{
   font-size:14px;
-  margin-bottom:22px;
   opacity:.8;
-}
-
-.screen{
-  background:#ffffff;
-  border-radius:20px;
-  min-height:130px;
-  padding:24px 18px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  margin-bottom:22px;
-  box-shadow:inset 0 2px 8px rgba(160,110,90,.08);
+  margin-bottom:20px;
 }
 
 #name{
-  font-size:24px;
+  font-size:26px;
   font-weight:bold;
   color:#c94c4c;
+  min-height:40px;
+  margin-bottom:24px;
   word-break:break-all;
 }
 
 button{
   border:none;
-  padding:14px 22px;
+  padding:13px 22px;
   border-radius:999px;
   background:#c94c4c;
   color:#fff;
-  font-size:16px;
-  width:100%;
+  font-size:15px;
   box-shadow:0 6px 14px rgba(201,76,76,.25);
-}
-
-button:disabled{
-  opacity:.5;
 }
 
 .prize{
   margin-top:18px;
   font-size:14px;
   line-height:1.8;
-  background:#fff3f0;
-  padding:14px;
-  border-radius:16px;
 }
 </style>
 </head>
@@ -105,24 +123,24 @@ button:disabled{
 <div class="deco" style="bottom:16%;left:16%;animation-delay:2s;">✨</div>
 <div class="deco" style="bottom:24%;right:10%;animation-delay:.5s;">🎀</div>
 
-<div class="box">
-  <h1>🎁 小抽奖</h1>
-  <p class="tip">点一下开始，再点一下停</p>
-
-  <div class="screen">
-    <div id="name">准备好啦</div>
-  </div>
-
-  <button id="btn">开始抽奖</button>
-
-  <div class="prize">
-    <p>奖品：小礼物一份</p>
-    <p>（这里可以自己改）</p>
+<div class="card" id="card">
+  <div class="inner">
+    <div class="front">
+      <h1>🎁 幸运卡片</h1>
+      <p class="tip">点一下开始，再点一下开奖</p>
+      <div id="name">准备好啦</div>
+      <button id="btn">开始抽奖</button>
+      <p class="prize">奖品：小礼物一份</p>
+    </div>
+    <div class="back">
+      <h1>🎉 恭喜中奖</h1>
+      <div id="result">小可爱</div>
+      <button id="again">再来一次</button>
+    </div>
   </div>
 </div>
 
 <script>
-// 把下面换成参与人的名字
 const list = [
   "小可爱1",
   "小可爱2",
@@ -131,8 +149,11 @@ const list = [
   "小可爱5"
 ];
 
+const card = document.getElementById("card");
 const nameEl = document.getElementById("name");
+const resultEl = document.getElementById("result");
 const btn = document.getElementById("btn");
+const again = document.getElementById("again");
 
 let timer = null;
 let running = false;
@@ -148,10 +169,16 @@ btn.onclick = ()=>{
   }else{
     clearInterval(timer);
     running = false;
-    btn.innerText = "再来一次";
     const i = Math.floor(Math.random() * list.length);
-    nameEl.innerText = "🎉 " + list[i] + " 🎉";
+    resultEl.innerText = list[i];
+    card.classList.add("open");
   }
+};
+
+again.onclick = ()=>{
+  card.classList.remove("open");
+  nameEl.innerText = "准备好啦";
+  btn.innerText = "开始抽奖";
 };
 </script>
 
