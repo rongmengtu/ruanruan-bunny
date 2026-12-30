@@ -3,30 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>子夜影像｜零点突袭双人企划</title>
+<title>可爱小抽奖</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 
 body{
-  width:100vw;
-  height:100vh;
-  overflow:hidden;
+  min-height:100vh;
   background:#faf3e7;
   font-family:"PingFang SC","Microsoft YaHei",sans-serif;
   color:#6b4a3a;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
 }
 
-.wrap{
-  position:relative;
-  width:100%;
-  height:100%;
-}
-
-/* 可爱小装饰 */
 .deco{
-  position:absolute;
-  font-size:22px;
-  opacity:.75;
+  position:fixed;
+  font-size:24px;
+  opacity:.7;
   animation:floaty 4s ease-in-out infinite;
   user-select:none;
 }
@@ -36,112 +31,129 @@ body{
   50%{transform:translateY(-12px);}
 }
 
-/* 祝福卡片 */
-.card{
-  position:absolute;
-  top:46%;
-  left:50%;
-  transform:translate(-50%,-50%);
+.box{
+  width:100%;
+  max-width:380px;
   background:#fffaf2;
-  padding:32px 26px;
-  border-radius:24px;
-  box-shadow:0 10px 28px rgba(160,110,90,.18);
-  text-align:center;
-  line-height:2;
-  transition:all .6s ease;
-  width:86%;
-  max-width:360px;
   border:2px solid #ffffff;
+  border-radius:28px;
+  padding:30px 24px;
+  box-shadow:0 12px 30px rgba(160,110,90,.18);
+  text-align:center;
 }
 
-.card p{
-  font-size:16px;
-  letter-spacing:.5px;
+h1{
+  font-size:22px;
+  color:#c94c4c;
+  margin-bottom:8px;
 }
 
-.card.hide{
-  opacity:0;
-  pointer-events:none;
-  transform:translate(-50%,-45%);
+.tip{
+  font-size:14px;
+  margin-bottom:22px;
+  opacity:.8;
 }
 
-/* 按钮区域 */
-.btn{
-  position:absolute;
-  bottom:70px;
-  left:50%;
-  transform:translateX(-50%);
+.screen{
+  background:#ffffff;
+  border-radius:20px;
+  min-height:130px;
+  padding:24px 18px;
   display:flex;
-  flex-direction:column;
-  gap:12px;
-  width:80%;
-  max-width:320px;
+  justify-content:center;
+  align-items:center;
+  margin-bottom:22px;
+  box-shadow:inset 0 2px 8px rgba(160,110,90,.08);
+}
+
+#name{
+  font-size:24px;
+  font-weight:bold;
+  color:#c94c4c;
+  word-break:break-all;
 }
 
 button{
   border:none;
-  padding:12px 16px;
+  padding:14px 22px;
   border-radius:999px;
-  background:#ffffff;
-  color:#c94c4c;
-  font-size:14px;
-  box-shadow:0 4px 12px rgba(160,110,90,.15);
-  cursor:pointer;
+  background:#c94c4c;
+  color:#fff;
+  font-size:16px;
+  width:100%;
+  box-shadow:0 6px 14px rgba(201,76,76,.25);
 }
 
-button:active{
-  transform:scale(.97);
+button:disabled{
+  opacity:.5;
+}
+
+.prize{
+  margin-top:18px;
+  font-size:14px;
+  line-height:1.8;
+  background:#fff3f0;
+  padding:14px;
+  border-radius:16px;
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="deco" style="top:15%;left:12%;">🤍</div>
-  <div class="deco" style="top:22%;right:14%;animation-delay:1s;">❤️</div>
-  <div class="deco" style="bottom:28%;left:18%;animation-delay:2s;">✨</div>
-  <div class="deco" style="bottom:35%;right:10%;animation-delay:.5s;">🤍</div>
 
-  <div class="card" id="card">
-    <p>卫理 「你许的愿，别忘了算上自己。」</p>
-    <p>蓝渊 「那我们也许一个。愿你如愿。」</p>
+<div class="deco" style="top:12%;left:10%;">🤍</div>
+<div class="deco" style="top:18%;right:12%;animation-delay:1s;">❤️</div>
+<div class="deco" style="bottom:16%;left:16%;animation-delay:2s;">✨</div>
+<div class="deco" style="bottom:24%;right:10%;animation-delay:.5s;">🎀</div>
+
+<div class="box">
+  <h1>🎁 小抽奖</h1>
+  <p class="tip">点一下开始，再点一下停</p>
+
+  <div class="screen">
+    <div id="name">准备好啦</div>
   </div>
 
-  <div class="btn">
-    <button id="closeBtn">轻触卡片收起壁纸</button>
-    <button id="replayBtn">再看一次 ↻♥</button>
-    <button id="audioBtn">音效开</button>
-  </div>
+  <button id="btn">开始抽奖</button>
 
-  <audio id="bgAudio" loop src="audio/bg.mp3">
+  <div class="prize">
+    <p>奖品：小礼物一份</p>
+    <p>（这里可以自己改）</p>
+  </div>
 </div>
 
 <script>
-const card = document.getElementById('card');
-const closeBtn = document.getElementById('closeBtn');
-const replayBtn = document.getElementById('replayBtn');
-const audioBtn = document.getElementById('audioBtn');
-const bgAudio = document.getElementById('bgAudio');
+// 把下面换成参与人的名字
+const list = [
+  "小可爱1",
+  "小可爱2",
+  "小可爱3",
+  "小可爱4",
+  "小可爱5"
+];
 
-closeBtn.onclick = ()=> card.classList.add('hide');
+const nameEl = document.getElementById("name");
+const btn = document.getElementById("btn");
 
-replayBtn.onclick = ()=>{
-  card.classList.remove('hide');
-  card.style.animation = 'none';
-  card.offsetHeight;
-  card.style.animation = '';
-};
+let timer = null;
+let running = false;
 
-let audioOn = true;
-audioBtn.onclick = ()=>{
-  if(audioOn){
-    bgAudio.pause();
-    audioBtn.innerText = "音效关";
+btn.onclick = ()=>{
+  if(!running){
+    running = true;
+    btn.innerText = "停！";
+    timer = setInterval(()=>{
+      const i = Math.floor(Math.random() * list.length);
+      nameEl.innerText = list[i];
+    }, 80);
   }else{
-    bgAudio.play();
-    audioBtn.innerText = "音效开";
+    clearInterval(timer);
+    running = false;
+    btn.innerText = "再来一次";
+    const i = Math.floor(Math.random() * list.length);
+    nameEl.innerText = "🎉 " + list[i] + " 🎉";
   }
-  audioOn = !audioOn;
 };
 </script>
+
 </body>
 </html>
