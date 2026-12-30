@@ -34,7 +34,7 @@ body{
 .card{
   width:100%;
   max-width:360px;
-  height:440px;
+  height:560px;
   perspective:1200px;
 }
 
@@ -61,7 +61,7 @@ body{
   flex-direction:column;
   justify-content:center;
   align-items:center;
-  padding:28px;
+  padding:24px;
   text-align:center;
 }
 
@@ -87,15 +87,23 @@ h1{
 .tip{
   font-size:14px;
   opacity:.8;
-  margin-bottom:20px;
+  margin-bottom:16px;
+}
+
+.gift-img{
+  width:140px;
+  height:140px;
+  object-fit:cover;
+  border-radius:18px;
+  margin-bottom:16px;
 }
 
 #name{
-  font-size:26px;
+  font-size:22px;
   font-weight:bold;
   color:#c94c4c;
-  min-height:40px;
-  margin-bottom:24px;
+  min-height:34px;
+  margin-bottom:18px;
   word-break:break-all;
 }
 
@@ -109,10 +117,34 @@ button{
   box-shadow:0 6px 14px rgba(201,76,76,.25);
 }
 
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
 .prize{
-  margin-top:18px;
+  margin-top:14px;
   font-size:14px;
   line-height:1.8;
+}
+
+#result{
+  font-size:16px;
+  font-weight:bold;
+  color:#c94c4c;
+  line-height:1.9;
+  margin:12px 0;
+  max-height:260px;
+  overflow-y:auto;
+}
+
+.reset{
+  margin-top:12px;
+  background:#fff;
+  color:#c94c4c;
+  font-size:12px;
+  padding:8px 14px;
+  box-shadow:none;
 }
 </style>
 </head>
@@ -127,58 +159,365 @@ button{
   <div class="inner">
     <div class="front">
       <h1>🎁 幸运卡片</h1>
-      <p class="tip">点一下开始，再点一下开奖</p>
+      <p class="tip">抽 10 位幸运儿</p>
+
+      <img class="gift-img" src="img/gift.jpg" alt="礼物">
+
       <div id="name">准备好啦</div>
       <button id="btn">开始抽奖</button>
       <p class="prize">奖品：小礼物一份</p>
+
+      <button class="reset" id="resetBtn">管理员重置</button>
     </div>
+
     <div class="back">
-      <h1>🎉 恭喜中奖</h1>
-      <div id="result">小可爱</div>
-      <button id="again">再来一次</button>
+      <h1>🎉 中奖名单</h1>
+      <div id="result"></div>
+      <p class="prize">请截图保存～</p>
     </div>
   </div>
 </div>
 
 <script>
-const list = [
-  "小可爱1",
-  "小可爱2",
-  "小可爱3",
-  "小可爱4",
-  "小可爱5"
-];
+// 400 个参与名额
+const list = [];
+for(let i = 1; i <= 400; i++){
+  list.push("小可爱 " + i);
+}
+
+// 抽 10 个
+const winCount = 10;
 
 const card = document.getElementById("card");
 const nameEl = document.getElementById("name");
 const resultEl = document.getElementById("result");
 const btn = document.getElementById("btn");
-const again = document.getElementById("again");
+const resetBtn = document.getElementById("resetBtn");
 
+const storageKey = "hb12_lottery_400_10";
 let timer = null;
 let running = false;
 
+// 洗牌
+function shuffle(arr){
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// 读取记录
+const saved = localStorage.getItem(storageKey);
+
+if(saved){
+  resultEl.innerText = saved;
+  card.classList.add("open");
+  nameEl.innerText = "已经抽过啦";
+  btn.innerText = "已抽过";
+  btn.disabled = true;
+}
+
 btn.onclick = ()=>{
+  if(localStorage.getItem(storageKey)){
+    nameEl.innerText = "已经抽过啦";
+    return;
+  }
+
   if(!running){
     running = true;
     btn.innerText = "停！";
+
     timer = setInterval(()=>{
       const i = Math.floor(Math.random() * list.length);
       nameEl.innerText = list[i];
     }, 80);
+
   }else{
     clearInterval(timer);
     running = false;
-    const i = Math.floor(Math.random() * list.length);
-    resultEl.innerText = list[i];
+
+    // 抽 10 个不重复
+    const winners = shuffle(list).slice(0, winCount);
+    const text = winners.map((n, i) => (i + 1) + ". " + n).join("\n");
+
+    localStorage.setItem(storageKey, text);
+    resultEl.innerText = text;
     card.classList.add("open");
+
+    btn.innerText = "已抽过";
+    btn.disabled = true;
   }
 };
 
-again.onclick = ()=>{
-  card.classList.remove("open");
-  nameEl.innerText = "准备好啦";
-  btn.innerText = "开始抽奖";
+resetBtn.onclick = ()=>{
+  if(confirm("确定清空抽奖记录？")){
+    localStorage.removeItem(storageKey);
+    location.reload();
+  }
+};
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>可爱抽奖卡片</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  min-height:100vh;
+  background:#faf3e7;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  color:#6b4a3a;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:24px;
+}
+
+.deco{
+  position:fixed;
+  font-size:24px;
+  opacity:.7;
+  animation:floaty 4s ease-in-out infinite;
+  user-select:none;
+}
+
+@keyframes floaty{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+
+.card{
+  width:100%;
+  max-width:360px;
+  height:560px;
+  perspective:1200px;
+}
+
+.inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  transition:transform .8s ease;
+  transform-style:preserve-3d;
+}
+
+.card.open .inner{
+  transform:rotateY(180deg);
+}
+
+.front,
+.back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
+  border-radius:28px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:24px;
+  text-align:center;
+}
+
+.front{
+  background:#fffaf2;
+  border:2px solid #ffffff;
+  box-shadow:0 12px 30px rgba(160,110,90,.18);
+}
+
+.back{
+  background:#fff3f0;
+  border:2px solid #ffffff;
+  box-shadow:0 12px 30px rgba(201,76,76,.18);
+  transform:rotateY(180deg);
+}
+
+h1{
+  color:#c94c4c;
+  font-size:22px;
+  margin-bottom:10px;
+}
+
+.tip{
+  font-size:14px;
+  opacity:.8;
+  margin-bottom:16px;
+}
+
+.gift-img{
+  width:140px;
+  height:140px;
+  object-fit:cover;
+  border-radius:18px;
+  margin-bottom:16px;
+}
+
+#name{
+  font-size:22px;
+  font-weight:bold;
+  color:#c94c4c;
+  min-height:34px;
+  margin-bottom:18px;
+  word-break:break-all;
+}
+
+button{
+  border:none;
+  padding:13px 22px;
+  border-radius:999px;
+  background:#c94c4c;
+  color:#fff;
+  font-size:15px;
+  box-shadow:0 6px 14px rgba(201,76,76,.25);
+}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.prize{
+  margin-top:14px;
+  font-size:14px;
+  line-height:1.8;
+}
+
+#result{
+  font-size:16px;
+  font-weight:bold;
+  color:#c94c4c;
+  line-height:1.9;
+  margin:12px 0;
+  max-height:260px;
+  overflow-y:auto;
+}
+
+.reset{
+  margin-top:12px;
+  background:#fff;
+  color:#c94c4c;
+  font-size:12px;
+  padding:8px 14px;
+  box-shadow:none;
+}
+</style>
+</head>
+<body>
+
+<div class="deco" style="top:12%;left:10%;">🤍</div>
+<div class="deco" style="top:18%;right:12%;animation-delay:1s;">❤️</div>
+<div class="deco" style="bottom:16%;left:16%;animation-delay:2s;">✨</div>
+<div class="deco" style="bottom:24%;right:10%;animation-delay:.5s;">🎀</div>
+
+<div class="card" id="card">
+  <div class="inner">
+    <div class="front">
+      <h1>🎁 幸运卡片</h1>
+      <p class="tip">抽 10 位幸运儿</p>
+
+      <img class="gift-img" src="img/gift.jpg" alt="礼物">
+
+      <div id="name">准备好啦</div>
+      <button id="btn">开始抽奖</button>
+      <p class="prize">奖品：小礼物一份</p>
+
+      <button class="reset" id="resetBtn">管理员重置</button>
+    </div>
+
+    <div class="back">
+      <h1>🎉 中奖名单</h1>
+      <div id="result"></div>
+      <p class="prize">请截图保存～</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// 400 个参与名额
+const list = [];
+for(let i = 1; i <= 400; i++){
+  list.push("小可爱 " + i);
+}
+
+// 抽 10 个
+const winCount = 10;
+
+const card = document.getElementById("card");
+const nameEl = document.getElementById("name");
+const resultEl = document.getElementById("result");
+const btn = document.getElementById("btn");
+const resetBtn = document.getElementById("resetBtn");
+
+const storageKey = "hb12_lottery_400_10";
+let timer = null;
+let running = false;
+
+// 洗牌
+function shuffle(arr){
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// 读取记录
+const saved = localStorage.getItem(storageKey);
+
+if(saved){
+  resultEl.innerText = saved;
+  card.classList.add("open");
+  nameEl.innerText = "已经抽过啦";
+  btn.innerText = "已抽过";
+  btn.disabled = true;
+}
+
+btn.onclick = ()=>{
+  if(localStorage.getItem(storageKey)){
+    nameEl.innerText = "已经抽过啦";
+    return;
+  }
+
+  if(!running){
+    running = true;
+    btn.innerText = "停！";
+
+    timer = setInterval(()=>{
+      const i = Math.floor(Math.random() * list.length);
+      nameEl.innerText = list[i];
+    }, 80);
+
+  }else{
+    clearInterval(timer);
+    running = false;
+
+    // 抽 10 个不重复
+    const winners = shuffle(list).slice(0, winCount);
+    const text = winners.map((n, i) => (i + 1) + ". " + n).join("\n");
+
+    localStorage.setItem(storageKey, text);
+    resultEl.innerText = text;
+    card.classList.add("open");
+
+    btn.innerText = "已抽过";
+    btn.disabled = true;
+  }
+};
+
+resetBtn.onclick = ()=>{
+  if(confirm("确定清空抽奖记录？")){
+    localStorage.removeItem(storageKey);
+    location.reload();
+  }
 };
 </script>
 
