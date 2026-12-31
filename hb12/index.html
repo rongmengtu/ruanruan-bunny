@@ -15,7 +15,7 @@ body{
   display:flex;
   justify-content:center;
   align-items:center;
-  padding:20px;
+  padding:24px;
 }
 
 .deco{
@@ -24,7 +24,6 @@ body{
   opacity:.7;
   animation:floaty 4s ease-in-out infinite;
   user-select:none;
-  pointer-events:none;
 }
 
 @keyframes floaty{
@@ -35,7 +34,7 @@ body{
 .card{
   width:100%;
   max-width:360px;
-  height:min(640px, calc(100vh - 40px));
+  height:560px;
   perspective:1200px;
 }
 
@@ -56,14 +55,13 @@ body{
   position:absolute;
   width:100%;
   height:100%;
-  overflow-y:auto;
   backface-visibility:hidden;
   border-radius:28px;
   display:flex;
   flex-direction:column;
   justify-content:center;
   align-items:center;
-  padding:22px;
+  padding:24px;
   text-align:center;
 }
 
@@ -83,68 +81,21 @@ body{
 h1{
   color:#c94c4c;
   font-size:22px;
-  margin-bottom:8px;
+  margin-bottom:10px;
 }
 
 .tip{
   font-size:14px;
-  opacity:.82;
-  margin-bottom:14px;
+  opacity:.8;
+  margin-bottom:16px;
 }
 
-.gift-carousel{
+.gift-img{
   width:100%;
-  height:210px;
-  border-radius:20px;
-  overflow:hidden;
-  position:relative;
-  background:#fff;
-  box-shadow:inset 0 2px 8px rgba(160,110,90,.08);
-  margin-bottom:10px;
-}
-
-.gift-slide{
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  opacity:0;
-  transition:opacity .55s ease;
-}
-
-.gift-slide.active{
-  opacity:1;
-}
-
-.gift-slide img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-
-.dots{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:5px;
-  min-height:14px;
-  margin-bottom:12px;
-}
-
-.dot{
-  width:6px;
-  height:6px;
-  border-radius:999px;
-  border:none;
-  padding:0;
-  background:#e7c8bd;
-  cursor:pointer;
-}
-
-.dot.active{
-  width:16px;
-  background:#c94c4c;
+  max-height:180px;
+  object-fit:cover;
+  border-radius:18px;
+  margin-bottom:16px;
 }
 
 #name{
@@ -152,7 +103,7 @@ h1{
   font-weight:bold;
   color:#c94c4c;
   min-height:34px;
-  margin-bottom:16px;
+  margin-bottom:18px;
   word-break:break-all;
 }
 
@@ -164,11 +115,6 @@ button{
   color:#fff;
   font-size:15px;
   box-shadow:0 6px 14px rgba(201,76,76,.25);
-  cursor:pointer;
-}
-
-button:active{
-  transform:scale(.97);
 }
 
 button:disabled{
@@ -177,7 +123,7 @@ button:disabled{
 }
 
 .prize{
-  margin-top:12px;
+  margin-top:14px;
   font-size:14px;
   line-height:1.8;
 }
@@ -188,7 +134,7 @@ button:disabled{
   color:#c94c4c;
   line-height:1.9;
   margin:12px 0;
-  max-height:250px;
+  max-height:260px;
   overflow-y:auto;
   white-space:pre-line;
 }
@@ -216,21 +162,7 @@ button:disabled{
       <h1>🎁 幸运卡片</h1>
       <p class="tip">抽 10 位幸运儿</p>
 
-      <div class="gift-carousel" id="giftCarousel">
-        <div class="gift-slide active"><img src="../gift.png" alt="礼物图 1"></div>
-        <div class="gift-slide"><img src="../gift2.png" alt="礼物图 2" loading="lazy"></div>
-        <div class="gift-slide"><img src="../gift3.png" alt="礼物图 3" loading="lazy"></div>
-        <div class="gift-slide"><img src="../gift4.png" alt="礼物图 4" loading="lazy"></div>
-        <div class="gift-slide"><img src="../gift5.png" alt="礼物图 5" loading="lazy"></div>
-        <div class="gift-slide"><img src="../gift6.png" alt="礼物图 6" loading="lazy"></div>
-        <div class="gift-slide"><img src="../gift7.png" alt="礼物图 7" loading="lazy"></div>
-        <div class="gift-slide"><img src="../gift8.png" alt="礼物图 8" loading="lazy"></div>
-        <div class="gift-slide"><img src="../gift9.png" alt="礼物图 9" loading="lazy"></div>
-        <div class="gift-slide"><img src="../gif10t.png" alt="礼物图 10" loading="lazy"></div>
-        <div class="gift-slide"><img src="../gift11.png" alt="礼物图 11" loading="lazy"></div>
-        <div class="gift-slide"><img src="../gift12.png" alt="礼物图 12" loading="lazy"></div>
-      </div>
-      <div class="dots" id="dots"></div>
+      <img class="gift-img" src="../gift.png?v=1" alt="礼物">
 
       <div id="name">准备好啦</div>
       <button id="btn">开始抽奖</button>
@@ -243,48 +175,11 @@ button:disabled{
       <h1>🎉 中奖名单</h1>
       <div id="result"></div>
       <p class="prize">请截图保存～</p>
-      <button class="reset" id="resetBtnBack">管理员重置</button>
     </div>
   </div>
 </div>
 
 <script>
-// 图片轮播
-const slides = document.querySelectorAll('.gift-slide');
-const dotsBox = document.getElementById('dots');
-let slideIndex = 0;
-let slideTimer = null;
-
-slides.forEach((_, i) => {
-  const dot = document.createElement('button');
-  dot.className = 'dot' + (i === 0 ? ' active' : '');
-  dot.setAttribute('aria-label', '第' + (i + 1) + '张图');
-  dot.onclick = () => {
-    showSlide(i);
-    restartSlideTimer();
-  };
-  dotsBox.appendChild(dot);
-});
-
-const dots = document.querySelectorAll('.dot');
-
-function showSlide(i){
-  slideIndex = i;
-  slides.forEach((s, index) => s.classList.toggle('active', index === i));
-  dots.forEach((d, index) => d.classList.toggle('active', index === i));
-}
-
-function nextSlide(){
-  showSlide((slideIndex + 1) % slides.length);
-}
-
-function restartSlideTimer(){
-  clearInterval(slideTimer);
-  slideTimer = setInterval(nextSlide, 2600);
-}
-
-restartSlideTimer();
-
 // 400 个参与名额
 const list = [];
 for(let i = 1; i <= 400; i++){
@@ -299,12 +194,12 @@ const nameEl = document.getElementById("name");
 const resultEl = document.getElementById("result");
 const btn = document.getElementById("btn");
 const resetBtn = document.getElementById("resetBtn");
-const resetBtnBack = document.getElementById("resetBtnBack");
 
 const storageKey = "hb12_lottery_400_10";
 let timer = null;
 let running = false;
 
+// 洗牌
 function shuffle(arr){
   const a = [...arr];
   for(let i = a.length - 1; i > 0; i--){
@@ -314,6 +209,7 @@ function shuffle(arr){
   return a;
 }
 
+// 读取记录
 const saved = localStorage.getItem(storageKey);
 
 if(saved){
@@ -326,7 +222,7 @@ if(saved){
 
 btn.onclick = ()=>{
   if(localStorage.getItem(storageKey)){
-    nameEl.innerText = "你已经抽过啦";
+    nameEl.innerText = "已经抽过啦";
     return;
   }
 
@@ -338,10 +234,12 @@ btn.onclick = ()=>{
       const i = Math.floor(Math.random() * list.length);
       nameEl.innerText = list[i];
     }, 80);
+
   }else{
     clearInterval(timer);
     running = false;
 
+    // 抽 10 个不重复
     const winners = shuffle(list).slice(0, winCount);
     const text = winners.map((n, i) => (i + 1) + ". " + n).join("\n");
 
@@ -354,15 +252,12 @@ btn.onclick = ()=>{
   }
 };
 
-function resetLottery(){
-  if(confirm("确定清空抽奖记录吗？")){
+resetBtn.onclick = ()=>{
+  if(confirm("确定清空抽奖记录？")){
     localStorage.removeItem(storageKey);
     location.reload();
   }
-}
-
-resetBtn.onclick = resetLottery;
-resetBtnBack.onclick = resetLottery;
+};
 </script>
 
 </body>
