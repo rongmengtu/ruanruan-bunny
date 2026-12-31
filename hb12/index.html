@@ -3,134 +3,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>随机抽卡片</title>
+<title>渊理·深海邂逅</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-
-body{
-  min-height:100vh;
-  background:#f6f0ff;
-  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:24px;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.game{
-  width:100%;
-  max-width:360px;
-  text-align:center;
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8f3ff 0%, #efe7ff 100%);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
 }
 
-h1{
-  color:#7b5cff;
-  margin-bottom:20px;
+.game {
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
 }
 
-.card{
-  width:100%;
-  height:460px;
-  perspective:1200px;
-  margin-bottom:20px;
+h1 {
+  color: #7b5cff;
+  margin-bottom: 24px;
+  font-size: 24px;
 }
 
-.inner{
-  position:relative;
-  width:100%;
-  height:100%;
-  transition:transform .8s ease;
-  transform-style:preserve-3d;
+.card {
+  width: 100%;
+  height: 480px;
+  perspective: 1400px;
+  margin-bottom: 24px;
 }
 
-.card.open .inner{
-  transform:rotateY(180deg);
+.inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(.2,.8,.2,1);
+  transform-style: preserve-3d;
+}
+
+.card.open .inner {
+  transform: rotateY(180deg);
 }
 
 .front,
-.back{
-  position:absolute;
-  width:100%;
-  height:100%;
-  backface-visibility:hidden;
-  border-radius:24px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  padding:24px;
+.back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
 }
 
-.front{
-  background:linear-gradient(135deg,#8b7bff,#b3a8ff);
-  color:#fff;
-  box-shadow:0 14px 30px rgba(123,92,255,.25);
+.front {
+  background: linear-gradient(135deg, #8b7bff, #c0b7ff);
+  color: #fff;
+  box-shadow: 0 16px 36px rgba(123, 92, 255, 0.28);
 }
 
-.back{
-  background:#fff;
-  transform:rotateY(180deg);
-  box-shadow:0 14px 30px rgba(0,0,0,.12);
+.front h2 {
+  font-size: 23px;
+  margin-bottom: 10px;
 }
 
-.back img{
-  width:100%;
-  height:260px;
-  object-fit:cover;
-  border-radius:16px;
-  margin-bottom:16px;
+.front p {
+  opacity: 0.9;
+  font-size: 15px;
 }
 
-.name{
-  font-size:20px;
-  font-weight:bold;
-  color:#333;
+.back {
+  background: #ffffff;
+  transform: rotateY(180deg);
+  box-shadow: 0 16px 36px rgba(80, 60, 140, 0.14);
 }
 
-.rarity{
-  margin-top:8px;
-  font-size:16px;
-  font-weight:bold;
-  color:#ff9800;
+.back img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  border-radius: 18px;
+  margin-bottom: 18px;
+  background: #f3efff;
 }
 
-button{
-  border:none;
-  padding:14px 30px;
-  border-radius:999px;
-  background:#7b5cff;
-  color:#fff;
-  font-size:16px;
-  box-shadow:0 6px 14px rgba(123,92,255,.25);
+.name {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
 }
 
-button:disabled{
-  opacity:.5;
+.rarity {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: bold;
 }
 
-.tip{
-  margin-top:12px;
-  color:#777;
-  font-size:14px;
+.rarity.SSR {
+  color: #e6a800;
+}
+
+.rarity.SR {
+  color: #9c5cff;
+}
+
+.rarity.R {
+  color: #5b8def;
+}
+
+.file {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #999;
+  word-break: break-all;
+}
+
+.error {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #e53935;
+  display: none;
+}
+
+button {
+  border: none;
+  padding: 15px 36px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7b5cff, #9a86ff);
+  color: #fff;
+  font-size: 17px;
+  box-shadow: 0 8px 18px rgba(123, 92, 255, 0.28);
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.tip {
+  margin-top: 14px;
+  color: #888;
+  font-size: 14px;
 }
 </style>
 </head>
 <body>
-
 <div class="game">
-  <h1>🎴 随机抽卡片</h1>
+  <h1>🌊 渊理·深海邂逅</h1>
 
   <div class="card" id="card">
     <div class="inner">
       <div class="front">
-        <h2>点击抽卡</h2>
-        <p>看看抽到哪一张</p>
+        <h2>点击邂逅渊理</h2>
+        <p>看看今天抽到哪一张～</p>
       </div>
 
       <div class="back">
-        <img id="cardImg" src="../gift.png" alt="抽到的卡">
-        <div class="name" id="cardName">卡片 1</div>
-        <div class="rarity" id="rarity">R</div>
+        <img id="cardImg" src="../gift.png?v=yl1" alt="渊理抽卡">
+        <div class="name" id="cardName">渊理·深海倾心</div>
+        <div class="rarity SSR" id="rarity">SSR</div>
+        <div class="file" id="fileName"></div>
+        <div class="error" id="errorMsg">图片加载失败，请检查文件</div>
       </div>
     </div>
   </div>
@@ -141,42 +185,69 @@ button:disabled{
 
 <script>
 const cards = [
-  { img: "../gift.png",  name: "卡片 1", rarity: "R" },
-  { img: "../gift2.png", name: "卡片 2", rarity: "SR" },
-  { img: "../gift3.png", name: "卡片 3", rarity: "SSR" },
-  { img: "../gift4.png", name: "卡片 4", rarity: "R" },
-  { img: "../gift5.png", name: "卡片 5", rarity: "SR" },
-  { img: "../gift6.png", name: "卡片 6", rarity: "R" },
-  { img: "../gift7.png", name: "卡片 7", rarity: "SR" },
-  { img: "../gift8.png", name: "卡片 8", rarity: "SSR" },
-  { img: "../gift9.png", name: "卡片 9", rarity: "R" },
-  { img: "../gift10.png", name: "卡片 10", rarity: "SR" }
+  { img: "../gift.png?v=yl1", name: "渊理·深海倾心", rarity: "SSR" },
+  { img: "../gift2.png?v=yl1", name: "渊理·红线相缠", rarity: "SSR" },
+  { img: "../gift3.png?v=yl1", name: "蓝渊·月下凝视", rarity: "SR" },
+  { img: "../gift4.png?v=yl1", name: "卫理·嘴硬心软", rarity: "SR" },
+  { img: "../gift5.png?v=yl1", name: "渊理·海边重逢", rarity: "SR" },
+  { img: "../gift6.png?v=yl1", name: "蓝渊·初次对视", rarity: "R" },
+  { img: "../gift7.png?v=yl1", name: "卫理·暗中在意", rarity: "R" },
+  { img: "../gift8.png?v=yl1", name: "渊理·温柔拉扯", rarity: "SR" },
+  { img: "../gift9.png?v=yl1", name: "今日份心动", rarity: "R" },
+  { img: "../gift11.png?v=yl1", name: "落日与你", rarity: "SSR" },
+  { img: "../gift12.png?v=yl1", name: "星海为证", rarity: "SSR" },
+  { img: "../gif10t.png?v=yl1", name: "渊理·贴贴日常", rarity: "R" }
 ];
+
+let pool = [];
+
+function resetPool() {
+  pool = [...cards];
+}
+
+resetPool();
 
 const card = document.getElementById("card");
 const cardImg = document.getElementById("cardImg");
 const cardName = document.getElementById("cardName");
 const rarity = document.getElementById("rarity");
+const fileName = document.getElementById("fileName");
+const errorMsg = document.getElementById("errorMsg");
 const drawBtn = document.getElementById("drawBtn");
 
-drawBtn.onclick = () => {
+cardImg.addEventListener("error", () => {
+  errorMsg.style.display = "block";
+});
+
+cardImg.addEventListener("load", () => {
+  errorMsg.style.display = "none";
+});
+
+drawBtn.addEventListener("click", () => {
   card.classList.remove("open");
   drawBtn.disabled = true;
   drawBtn.innerText = "抽卡中...";
 
   setTimeout(() => {
-    const item = cards[Math.floor(Math.random() * cards.length)];
+    if (pool.length === 0) {
+      resetPool();
+    }
 
+    const index = Math.floor(Math.random() * pool.length);
+    const item = pool.splice(index, 1)[0];
+
+    errorMsg.style.display = "none";
     cardImg.src = item.img;
     cardName.innerText = item.name;
     rarity.innerText = item.rarity;
+    rarity.className = "rarity " + item.rarity;
+    fileName.innerText = item.img.split("/").pop();
 
     card.classList.add("open");
     drawBtn.disabled = false;
     drawBtn.innerText = "再抽一次";
-  }, 600);
-};
+  }, 550);
+});
 </script>
-
 </body>
 </html>
