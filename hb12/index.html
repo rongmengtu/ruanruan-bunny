@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>普通抽卡</title>
+<title>随机抽卡片</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 
@@ -118,7 +118,7 @@ button:disabled{
 <body>
 
 <div class="game">
-  <h1>🎴 普通抽卡</h1>
+  <h1>🎴 随机抽卡片</h1>
 
   <div class="card" id="card">
     <div class="inner">
@@ -128,7 +128,7 @@ button:disabled{
       </div>
 
       <div class="back">
-        <img src="../gift.png?v=6" alt="抽到的卡">
+        <img src="../gift.png?v=7" alt="抽到的卡">
         <div class="name" id="cardName">小可爱</div>
         <div class="rarity" id="rarity">R</div>
       </div>
@@ -136,7 +136,7 @@ button:disabled{
   </div>
 
   <button id="drawBtn">抽卡</button>
-  <p class="tip">可以一直抽</p>
+  <p class="tip">每次都是随机，可以继续抽</p>
 </div>
 
 <script>
@@ -145,7 +145,9 @@ const cards = [
   { name: "小可爱 2", rarity: "R" },
   { name: "小可爱 3", rarity: "SR" },
   { name: "小可爱 4", rarity: "SSR" },
-  { name: "小可爱 5", rarity: "SR" }
+  { name: "小可爱 5", rarity: "SR" },
+  { name: "小可爱 6", rarity: "R" },
+  { name: "小可爱 7", rarity: "SSR" }
 ];
 
 const card = document.getElementById("card");
