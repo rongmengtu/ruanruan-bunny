@@ -124,48 +124,54 @@ button:disabled{
     <div class="inner">
       <div class="front">
         <h2>点击抽卡</h2>
-        <p>看看抽到谁</p>
+        <p>看看抽到哪一张</p>
       </div>
 
       <div class="back">
-        <img src="../gift.png?v=7" alt="抽到的卡">
-        <div class="name" id="cardName">小可爱</div>
+        <img id="cardImg" src="../gift.png" alt="抽到的卡">
+        <div class="name" id="cardName">卡片 1</div>
         <div class="rarity" id="rarity">R</div>
       </div>
     </div>
   </div>
 
   <button id="drawBtn">抽卡</button>
-  <p class="tip">每次都是随机，可以继续抽</p>
+  <p class="tip">每次随机，可以继续抽</p>
 </div>
 
 <script>
 const cards = [
-  { name: "小可爱 1", rarity: "R" },
-  { name: "小可爱 2", rarity: "R" },
-  { name: "小可爱 3", rarity: "SR" },
-  { name: "小可爱 4", rarity: "SSR" },
-  { name: "小可爱 5", rarity: "SR" },
-  { name: "小可爱 6", rarity: "R" },
-  { name: "小可爱 7", rarity: "SSR" }
+  { img: "../gift.png",  name: "卡片 1", rarity: "R" },
+  { img: "../gift2.png", name: "卡片 2", rarity: "SR" },
+  { img: "../gift3.png", name: "卡片 3", rarity: "SSR" },
+  { img: "../gift4.png", name: "卡片 4", rarity: "R" },
+  { img: "../gift5.png", name: "卡片 5", rarity: "SR" },
+  { img: "../gift6.png", name: "卡片 6", rarity: "R" },
+  { img: "../gift7.png", name: "卡片 7", rarity: "SR" },
+  { img: "../gift8.png", name: "卡片 8", rarity: "SSR" },
+  { img: "../gift9.png", name: "卡片 9", rarity: "R" },
+  { img: "../gift10.png", name: "卡片 10", rarity: "SR" }
 ];
 
 const card = document.getElementById("card");
+const cardImg = document.getElementById("cardImg");
 const cardName = document.getElementById("cardName");
 const rarity = document.getElementById("rarity");
 const drawBtn = document.getElementById("drawBtn");
 
-drawBtn.onclick = ()=>{
+drawBtn.onclick = () => {
   card.classList.remove("open");
   drawBtn.disabled = true;
   drawBtn.innerText = "抽卡中...";
 
-  setTimeout(()=>{
+  setTimeout(() => {
     const item = cards[Math.floor(Math.random() * cards.length)];
+
+    cardImg.src = item.img;
     cardName.innerText = item.name;
     rarity.innerText = item.rarity;
-    card.classList.add("open");
 
+    card.classList.add("open");
     drawBtn.disabled = false;
     drawBtn.innerText = "再抽一次";
   }, 600);
