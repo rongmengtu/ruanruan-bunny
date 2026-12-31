@@ -13,7 +13,9 @@
 
 body {
   min-height: 100vh;
-  background: linear-gradient(180deg, #f8f3ff 0%, #efe7ff 100%);
+  background: url("../gift13.png?v=yl3") no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
   display: flex;
   justify-content: center;
@@ -25,6 +27,11 @@ body {
   width: 100%;
   max-width: 380px;
   text-align: center;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 24px;
+  border-radius: 28px;
+  box-shadow: 0 18px 40px rgba(255, 182, 193, 0.25);
+  backdrop-filter: blur(6px);
 }
 
 h1 {
@@ -160,7 +167,7 @@ button:disabled {
 </head>
 <body>
 <div class="game">
-  <h1>🌊 渊理·深海邂逅</h1>
+  <h1>🐚 渊理可爱抽卡</h1>
 
   <div class="card" id="card">
     <div class="inner">
@@ -170,7 +177,7 @@ button:disabled {
       </div>
 
       <div class="back">
-        <img id="cardImg" src="../gift.png?v=yl1" alt="渊理抽卡">
+        <img id="cardImg" src="../gift.png?v=yl3" alt="渊理抽卡">
         <div class="name" id="cardName">渊理·深海倾心</div>
         <div class="rarity SSR" id="rarity">SSR</div>
         <div class="file" id="fileName"></div>
@@ -185,18 +192,18 @@ button:disabled {
 
 <script>
 const cards = [
-  { img: "../gift.png?v=yl1", name: "渊理·深海倾心", rarity: "SSR" },
-  { img: "../gift2.png?v=yl1", name: "渊理·红线相缠", rarity: "SSR" },
-  { img: "../gift3.png?v=yl1", name: "蓝渊·月下凝视", rarity: "SR" },
-  { img: "../gift4.png?v=yl1", name: "卫理·嘴硬心软", rarity: "SR" },
-  { img: "../gift5.png?v=yl1", name: "渊理·海边重逢", rarity: "SR" },
-  { img: "../gift6.png?v=yl1", name: "蓝渊·初次对视", rarity: "R" },
-  { img: "../gift7.png?v=yl1", name: "卫理·暗中在意", rarity: "R" },
-  { img: "../gift8.png?v=yl1", name: "渊理·温柔拉扯", rarity: "SR" },
-  { img: "../gift9.png?v=yl1", name: "今日份心动", rarity: "R" },
-  { img: "../gift11.png?v=yl1", name: "落日与你", rarity: "SSR" },
-  { img: "../gift12.png?v=yl1", name: "星海为证", rarity: "SSR" },
-  { img: "../gif10t.png?v=yl1", name: "渊理·贴贴日常", rarity: "R" }
+  { img: "../gift.png?v=yl3", name: "渊理·深海倾心", rarity: "SSR" },
+  { img: "../gift2.png?v=yl3", name: "渊理·红线相缠", rarity: "SSR" },
+  { img: "../gift3.png?v=yl3", name: "蓝渊·月下凝视", rarity: "SR" },
+  { img: "../gift4.png?v=yl3", name: "卫理·嘴硬心软", rarity: "SR" },
+  { img: "../gift5.png?v=yl3", name: "渊理·海边重逢", rarity: "SR" },
+  { img: "../gift6.png?v=yl3", name: "蓝渊·初次对视", rarity: "R" },
+  { img: "../gift7.png?v=yl3", name: "卫理·暗中在意", rarity: "R" },
+  { img: "../gift8.png?v=yl3", name: "渊理·温柔拉扯", rarity: "SR" },
+  { img: "../gift9.png?v=yl3", name: "今日份心动", rarity: "R" },
+  { img: "../gift11.png?v=yl3", name: "落日与你", rarity: "SSR" },
+  { img: "../gift12.png?v=yl3", name: "星海为证", rarity: "SSR" },
+  { img: "../gif10t.png?v=yl3", name: "渊理·贴贴日常", rarity: "R" }
 ];
 
 let pool = [];
